@@ -1,25 +1,24 @@
-PEC2
-
 CONTROLES
-
 --------------------------
 MOVIMIENTO DEL PERSONAJE
-
-WASD -> (W ARRIBA , A IZQUIERDA, S ABAJO , D DERECHA)
-QEZC -> MOVIMIENTO DEL PERSONAJE OBLÍCUO (Q ARRIBA IZQ , E ARRIBA DER, Z ABAJO IZQ , C ABAJO DER)
-
+- WASD -> (W ARRIBA , A IZQUIERDA, S ABAJO , D DERECHA)
+- QEZC -> OBLÍCUO (Q ARRIBA IZQ , E ARRIBA DER, Z ABAJO IZQ , C ABAJO DER)
+- ESPACIO: Atacar
+- V: Golpe de martillo 
+- B: Salto
+- P: Paso rápido
 -------------------------
-ATAQUE -> SPACE
--------------------------
+GANCHO
+- UHJK: Dirección cardinal del gancho
+- YINM : Dirección diagonal del gancho
+- ESPACIO: retraer gancho una posición (gancho activado)
+- R: retraer gancho completamente (gancho activado)
+- E: Seleccionar un anclaje (gancho activado)
+- F: Soltar (gancho activado)
+- T: Atraer (gancho activado)
+- R: Retraer gancho completo (gancho activado)
+- --------------------------
+OTROS
+- G: Mostrar/ocultar cuadrícula
+- X: Interactuar
 
-GANCHO RETRÁCTIL
-
-MOVIMIENTO -> UHJK (U ARRIBA , H IZQUIERDA, J ABAJO , K DERECHA)
-RETRAER COMPLETO -> R
-RETRAER PASO A PASO - SPACE
-SELECCIONAR (AGARRAR ELEMENTO) -> E
-SOLTAR -> F
-ATRAER -> T  (TE LLEVA EL ELEMENTO A UNA CASILLA ADYACENTE AL PERSONAJE O SI ES UN CONSUMIBLE LO USA)
--------------------------
-GRID/ CUADRÍCULA
-ACTIVACIÓN Y (POSICIÓN/ APUNTADO) - G
