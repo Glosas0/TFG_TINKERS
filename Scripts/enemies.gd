@@ -44,6 +44,6 @@ func process_enemy_turn() -> void:
 			print("🔍 Llamando a move() del enemigo ", enemy.name)
 			await enemy.move()
 			print("🔍 Enemigo ", enemy.name, " terminó su movimiento")
-			await get_tree().create_timer(0.25).timeout
+ 			await get_tree().create_timer(0.25).timeout
 	
 	print("🔍 process_enemy_turn() completado")

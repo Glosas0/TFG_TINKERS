@@ -14,10 +14,17 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		
 		if event.keycode == KEY_G:
 			show_indicator = !show_indicator
-			queue_redraw()
 
+			var player = get_parent()
+
+			if show_indicator:
+				player.update_animation(player.facing_direction)
+
+			queue_redraw()
+			
 func _process(_delta: float) -> void:
 	# Redibujar constantemente para el efecto de pulso
 	if show_indicator:

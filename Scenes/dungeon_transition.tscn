@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://do5h7sc38bq7y"]
+
+[ext_resource type="Script" uid="uid://ch4rqgynctv5b" path="res://Scripts/dungeon_transition.gd" id="1_e3fjr"]
+
+[node name="DungeonTransition" type="CanvasLayer" unique_id=2040904564]
+script = ExtResource("1_e3fjr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=954796300]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="Node" parent="Background" unique_id=32369813]
+
+[node name="TitleContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=2088919433]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="DungeonName" type="Label" parent="Background/CenterContainer/TitleContainer" unique_id=8340117]
+modulate = Color(0.26111263, 0.26111263, 0.2611126, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "BOSQUE NUBLOSO"
+horizontal_alignment = 1
+
+[node name="FloorName" type="Label" parent="Background/CenterContainer/TitleContainer" unique_id=193122643]
+modulate = Color(0.28301802, 0.28301802, 0.283018, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "F1"
+horizontal_alignment = 1
