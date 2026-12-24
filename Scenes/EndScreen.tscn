@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://bj5q5nw7nrprt"]
+
+[ext_resource type="Script" uid="uid://b6fcy7sgagu3k" path="res://Scripts/end_screen.gd" id="1_2ohhu"]
+[ext_resource type="FontFile" uid="uid://cfjol6bmpubiq" path="res://Assets/Kenney Pixel.ttf" id="1_gcms0"]
+[ext_resource type="Texture2D" uid="uid://c23444njiq2vq" path="res://Assets/Ninja Adventure - Asset Pack/Ui/Emote/emote30.png" id="3_3gukv"]
+[ext_resource type="Texture2D" uid="uid://0uvntapuiyle" path="res://Assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/KeyEnter.png" id="3_jrx8a"]
+[ext_resource type="Texture2D" uid="uid://d28blf0l3kxvn" path="res://Assets/TINKERS_TILESET_MILA1.png" id="4_jh5rx"]
+[ext_resource type="Texture2D" uid="uid://luvfs2ejlsw4" path="res://Assets/Ninja Adventure - Asset Pack/Ui/Dialog/DialogueBoxSimple.png" id="6_d234m"]
+[ext_resource type="AudioStream" uid="uid://m3qam1j0nyxy" path="res://Assets/Ninja Adventure - Asset Pack/Audio/Musics/20 - Good Time.ogg" id="7_tslor"]
+[ext_resource type="AudioStream" uid="uid://b6bfwi85cprnw" path="res://Assets/Ninja Adventure - Asset Pack/Audio/Musics/29 - Lament.ogg" id="8_k4q1k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tslor"]
+atlas = ExtResource("4_jh5rx")
+region = Rect2(592, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypcfy"]
+atlas = ExtResource("4_jh5rx")
+region = Rect2(608, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51rpj"]
+atlas = ExtResource("4_jh5rx")
+region = Rect2(624, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jh5rx"]
+atlas = ExtResource("4_jh5rx")
+region = Rect2(464, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d234m"]
+atlas = ExtResource("4_jh5rx")
+region = Rect2(480, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4q1k"]
+atlas = ExtResource("4_jh5rx")
+region = Rect2(496, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qmg03"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_tslor")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ypcfy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51rpj")
+}],
+"loop": 0,
+"name": &"defeat",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jh5rx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d234m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4q1k")
+}],
+"loop": 1,
+"name": &"victory",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tslor"]
+texture = ExtResource("6_d234m")
+
+[node name="EndScreen" type="Control" unique_id=359364144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ohhu")
+
+[node name="ResultEmblem" type="TextureRect" parent="." unique_id=1838947164]
+z_index = 2
+layout_mode = 0
+offset_left = 436.0
+offset_top = 197.0
+offset_right = 476.0
+offset_bottom = 237.0
+texture = ExtResource("3_3gukv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MilaEmblem" type="AnimatedSprite2D" parent="." unique_id=100033813]
+z_index = 2
+position = Vector2(469, 253.00002)
+scale = Vector2(1.715, 1.715)
+sprite_frames = SubResource("SpriteFrames_qmg03")
+animation = &"victory"
+frame_progress = 0.41329014
+
+[node name="Background" type="ColorRect" parent="." unique_id=99355298]
+z_index = -10
+layout_mode = 0
+offset_left = 201.0
+offset_top = 106.0
+offset_right = 586.0
+offset_bottom = 322.0
+color = Color(0.6392157, 0.69803923, 0.76862746, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1951746594]
+layout_mode = 0
+offset_right = 784.0
+offset_bottom = 432.0
+
+[node name="Camera2D" type="Camera2D" parent="CenterContainer" unique_id=1290500014]
+position = Vector2(393.895, 214.035)
+zoom = Vector2(2, 2)
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer" unique_id=558952393]
+z_index = 1
+custom_minimum_size = Vector2(220, 128)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/MainPanel" unique_id=1952926870]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer" unique_id=1088504767]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=888939356]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.7254902, 0.34117648, 1)
+theme_override_fonts/font = ExtResource("1_gcms0")
+theme_override_font_sizes/font_size = 12
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=2018067454]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8745098, 0.80784315, 1)
+theme_override_fonts/font = ExtResource("1_gcms0")
+theme_override_font_sizes/font_size = 7
+text = "La expedición ha terminado. . ."
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=2063651045]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="StatisticsTitle" type="Label" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=1680412434]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8204543, 0.6664957, 0.5030158, 1)
+theme_override_fonts/font = ExtResource("1_gcms0")
+theme_override_font_sizes/font_size = 8
+text = "RESUMEN DE LA EXPEDICIÓN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Statistics" type="VBoxContainer" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=1893126336]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="EnemiesLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/Content/Statistics" unique_id=779436437]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Enemigos derrotados:		0"
+fit_content = true
+
+[node name="DamageDealtLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/Content/Statistics" unique_id=1083484193]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Daño infligido:		0"
+fit_content = true
+
+[node name="DamageReceivedLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/Content/Statistics" unique_id=1406206690]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Daño recibido: 		0"
+fit_content = true
+
+[node name="HerbsLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/Content/Statistics" unique_id=1321206375]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Hierbas ( excepcional / buena / simple ) :		0 / 0 / 0"
+fit_content = true
+
+[node name="TurnsLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/Content/Statistics" unique_id=71617146]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Turnos jugados: 		0"
+fit_content = true
+
+[node name="FloorLabel" type="RichTextLabel" parent="CenterContainer/MainPanel/MarginContainer/Content/Statistics" unique_id=2065019650]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Piso alcanzado: 1"
+fit_content = true
+
+[node name="ResultFloor" type="Label" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=1457559306]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.8745098, 0.80784315, 1)
+theme_override_fonts/font = ExtResource("1_gcms0")
+theme_override_font_sizes/font_size = 7
+text = "Hasta la próxima aventura"
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Label" parent="CenterContainer/MainPanel/MarginContainer/Content" unique_id=877565217]
+custom_minimum_size = Vector2(100, 14)
+layout_mode = 2
+theme_override_colors/font_color = Color(2.9471436, 2.4226542, 1.8535275, 1)
+theme_override_fonts/font = ExtResource("1_gcms0")
+theme_override_font_sizes/font_size = 8
+text = "VOLVER AL REFUGIO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NotificationBox" type="PanelContainer" parent="." unique_id=461859213]
+self_modulate = Color(0.32156864, 0.38039216, 0.64705884, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.441
+anchor_top = 0.857
+anchor_right = 1.0
+anchor_bottom = 0.898
+offset_left = -65.68802
+offset_top = -239.224
+offset_right = -256.0
+offset_bottom = -85.936005
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_tslor")
+
+[node name="MarginContainer" type="MarginContainer" parent="NotificationBox" unique_id=1918931678]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 10
+
+[node name="NotificationText" type="RichTextLabel" parent="NotificationBox/MarginContainer" unique_id=1968610278]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_gcms0")
+theme_override_fonts/bold_font = ExtResource("1_gcms0")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 18
+fit_content = true
+scroll_active = false
+
+[node name="BackgroundSquareTimer" type="Timer" parent="." unique_id=1706214930]
+wait_time = 0.5
+
+[node name="EnterIcon" type="TextureRect" parent="." unique_id=85599679]
+z_index = 2
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 0
+offset_left = 426.0
+offset_top = 252.0
+offset_right = 442.0
+offset_bottom = 268.0
+offset_transform_enabled = true
+mouse_filter = 2
+texture = ExtResource("3_jrx8a")
+expand_mode = 1
+
+[node name="VictoryMusic" type="AudioStreamPlayer" parent="." unique_id=811920157]
+stream = ExtResource("7_tslor")
+
+[node name="DefeatMusic" type="AudioStreamPlayer" parent="." unique_id=44671342]
+stream = ExtResource("8_k4q1k")

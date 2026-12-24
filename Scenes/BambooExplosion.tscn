@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dw6oeoi6c3gym"]
+
+[ext_resource type="Texture2D" uid="uid://d1l8vxo112k6t" path="res://Assets/Ninja Adventure - Asset Pack/FX/Elemental/Explosion/SpriteSheet.png" id="1_g4a0i"]
+[ext_resource type="Script" uid="uid://cf1mglx07yehi" path="res://Scripts/BambooExplosion.gd" id="1_mpoh1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpoh1"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6vex"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_482j1"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gbk2"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iukar"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(160, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1npu"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(200, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84ogc"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(240, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd754"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(280, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oga32"]
+atlas = ExtResource("1_g4a0i")
+region = Rect2(320, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mki3o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpoh1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6vex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_482j1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gbk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iukar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1npu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84ogc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd754")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oga32")
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 12.0
+}]
+
+[node name="BambooExplosion" type="Node2D" unique_id=1044144871]
+script = ExtResource("1_mpoh1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1553920385]
+sprite_frames = SubResource("SpriteFrames_mki3o")
+animation = &"explosion"

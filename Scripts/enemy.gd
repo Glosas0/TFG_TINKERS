@@ -3,14 +3,21 @@ extends CharacterBody2D
 const TILE_SIZE: int = 48
 const DETECTION_RANGE_TILES: int = 6
 const PLAYER_HIT_CHANCE: float = 0.92
-const ENEMY_HIT_CHANCE: float = 0.8726
+const ENEMY_HIT_CHANCE: float = 0.87
+@export var enemy_display_name: String = "Enemigo"
 
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("Player") as CharacterBody2D
+@onready var attack_sound: AudioStreamPlayer = $AttackSound
+@onready var miss_sound: AudioStreamPlayer = $MissSound
+@onready var death_sound: AudioStreamPlayer = $DeathSound
 
 var health: int = 3
 var max_health: int = 3  # Necesario para que sepan cuándo curarse
 var damage: int = 1
+var is_dead: bool = false
+
 var has_detected_player: bool = false
+var has_prepared_attack: bool = false
 
 # Variable para saber si tienen la llave
 var has_key: bool = false 
@@ -20,36 +27,116 @@ var original_modulate: Color = Color.WHITE
 
 
 
-func move() -> void:
-	print("🕷️ ", name, " - move() llamado")
-	
-	if player == null or not is_instance_valid(player):
-		print("🕷️ ", name, " - ERROR: player es null")
-		return
+func process_turn_movement() -> bool:
+	print("🕷️ ", name, " - Procesando movimiento")
 
-	var distance_tiles := int(round(global_position.distance_to(player.global_position) / TILE_SIZE))
-	print("🕷️ ", name, " - Distancia al jugador: ", distance_tiles, " casillas")
-	
+	if player == null or not is_instance_valid(player):
+		return false
+
+	if is_hooked:
+		return false
+
+	var distance_tiles := int(round(
+		global_position.distance_to(player.global_position) / TILE_SIZE
+	))
+
 	if distance_tiles <= DETECTION_RANGE_TILES:
 		has_detected_player = true
 
+	# Un ataque que ya estaba preparado se confirma en esta fase.
+	if has_prepared_attack:
+		if can_attack_player():
+			print("🕷️ ", name, " - Ataque preparado confirmado.")
+			return true
+
+		print("🕷️ ", name, " - Mila ha esquivado el ataque.")
+		has_prepared_attack = false
+
+		if has_detected_player:
+			chase_player()
+
+			# Si acaba de acercarse hasta quedar a su alcance,
+			# prepara el ataque para darle a Mila una oportunidad de reaccionar.
+			if can_attack_player():
+				has_prepared_attack = true
+				print("🕷️ ", name, " - ¡Prepara un ataque!")
+
+			return false
+	# Si Mila ya está al alcance, ataca en este turno.
+	# Esto incluye enemigos atraídos o colocados junto a Mila.
+	if can_attack_player():
+		print("🕷️ ", name, " - ¡Puede atacar a Mila!")
+		return true
+
+	# Si ha detectado a Mila, la persigue.
 	if has_detected_player:
-		var delta := player.global_position - global_position
-		print("🕷️ ", name, " - Delta al jugador: ", delta)
-		
-		if absf(delta.x) + absf(delta.y) <= TILE_SIZE + 10.0:
-			print("🕷️ ", name, " - ¡Está adyacente! Atacando...")
-			await attack_player()
-			return
-		
-		print("🕷️ ", name, " - Persiguiendo al jugador...")
 		chase_player()
+
+		# Si acaba de acercarse hasta quedar a su alcance,
+		# prepara el ataque para darle a Mila una oportunidad de reaccionar.
+		if can_attack_player():
+			has_prepared_attack = true
+			print("🕷️ ", name, " - ¡Prepara un ataque!")
+
+		return false
+
+	# Movimiento aleatorio mientras no detecta a Mila.
+	if randf() < 0.5:
+		return false
+
+	try_move(get_random_direction())
+	return false
+
+
+func execute_turn_attack() -> void:
+	if player == null or not is_instance_valid(player):
+		has_prepared_attack = false
 		return
 
-	print("🕷️ ", name, " - Movimiento aleatorio...")
-	if randf() < 0.5:
-		return
-	try_move(get_random_direction())
+	# Comprobar de nuevo antes de ejecutar el ataque.
+	if can_attack_player():
+		has_prepared_attack = false
+		await attack_player()
+	else:
+		print("🕷️ ", name, " - Ataque cancelado.")
+		has_prepared_attack = false
+		chase_player()
+
+
+# Compatibilidad con otras llamadas que utilicen move().
+func move() -> void:
+	process_turn_movement()
+
+
+
+
+func can_attack_player() -> bool:
+	if player == null or not is_instance_valid(player):
+		return false
+
+	var ground = get_tree().current_scene.get_node_or_null("Ground")
+
+	if ground == null:
+		return false
+
+	var enemy_cell = ground.local_to_map(
+		ground.to_local(global_position)
+	)
+
+	var player_cell = ground.local_to_map(
+		ground.to_local(player.global_position)
+	)
+
+	var cell_delta = player_cell - enemy_cell
+
+	# Debe estar en una de las ocho casillas adyacentes.
+	if cell_delta == Vector2i.ZERO:
+		return false
+
+	return absi(cell_delta.x) <= 1 and absi(cell_delta.y) <= 1
+
+
+
 
 func chase_player() -> void:
 	var delta := player.global_position - global_position
@@ -93,17 +180,82 @@ func try_move(direction: Vector2) -> bool:
 	global_position = target_position
 	consume_items_on_tile()  # Esto hace que coman al caminar
 	
+	
 	return true
 
 
+
+
+
 func attack_player() -> void:
-	if player != null and randf() < ENEMY_HIT_CHANCE:
+	if not is_instance_valid(player):
+		return
+
+	if not player.is_in_group("Player") or Global.health <= 0:
+		return
+
+	# Guardar posición original.
+	var original_position = position
+
+	# Dirección hacia Mila.
+	var delta := player.global_position - global_position
+
+	var attack_direction := Vector2(
+		signf(roundf(delta.x / TILE_SIZE)),
+		signf(roundf(delta.y / TILE_SIZE))
+	).normalized()
+
+	# Pequeño impulso hacia delante.
+	var attack_tween = create_tween()
+	attack_tween.tween_property(
+		self,
+		"position",
+		original_position + attack_direction * 12.0,
+		0.07
+	)
+	attack_tween.tween_property(
+		self,
+		"position",
+		original_position,
+		0.10
+	)
+
+	await attack_tween.finished
+
+	position = original_position
+
+	# Comprobar si Mila sigue viva.
+	if not is_instance_valid(player):
+		return
+
+	if not player.is_in_group("Player") or Global.health <= 0:
+		return
+
+	if randf() < ENEMY_HIT_CHANCE:
+		# Reproducir sonido propio del ataque enemigo.
+		attack_sound.play()
+		
 		print("🕷️ ", name, " te atacó!")
-		await player.take_damage(damage) # <--- espera obligatoria
+		await player.take_damage(damage, enemy_display_name)
+		
 	else:
+		# Reproducir sonido de FALLO propio del ataque enemigo.
+		miss_sound.play()
+		DialogueManager.show_notification(
+			(
+				"[color=#e69b45][b]%s[/b][/color] ha fallado su ataque contra "
+				+ "[color=#f2d75c][b]Mila[/b][/color]."
+			) % enemy_display_name,
+			1.0,
+			false
+		)
 		print("🕷️ ", name, " intentó atacarte, pero falló.")
-		
-		
+
+
+
+
+
+
 func get_random_direction() -> Vector2:
 	match randi_range(0, 3):
 		0: return Vector2.UP
@@ -233,24 +385,48 @@ func consume_items_on_tile() -> void:
 				item.queue_free()
 
 
+
 func take_damage(damage_taken: int) -> void:
+	if is_dead:
+		return
+
+	# Registrar únicamente el daño que realmente ha reducido su vida.
+	var actual_damage: int = min(damage_taken, health)
 	health -= damage_taken
-	print("💥 ", name, " recibe ", damage_taken, " de daño. Vida restante: ", health)
-	
+
+	Global.register_damage_dealt(actual_damage)
+
+	print("💥 ", name, " recibe ", actual_damage, " de daño. Vida restante: ", health)
+
+	# Notificar el daño realmente recibido.
+	DialogueManager.show_notification(
+		"[color=#e69b45][b]%s[/b][/color] ha  "
+		% name
+		+ "[color=#ff6464][b]%d puntos de daño[/b][/color]."
+		% actual_damage,
+		1.8
+	)
+
 	if health <= 0:
+		is_dead = true
+		Global.register_enemy_defeated()
+
+		death_sound.play()
+
 		if has_key:
 			print("💀 ", name, " ha muerto y TENÍA LA LLAVE. ¡Soltándola al suelo!")
 			drop_key()
 		else:
 			print("💀 ", name, " ha muerto.")
-			
+
 		queue_free()
 		return
-	
-	# ESPERAR A QUE TERMINE LA ANIMACIÓN DE DAÑO
+
+	# Esperar a que termine la animación de daño.
 	if has_node("AnimationPlayer"):
 		$AnimationPlayer.play("Hit")
 		await $AnimationPlayer.animation_finished
+
 
 
 func drop_key() -> void:

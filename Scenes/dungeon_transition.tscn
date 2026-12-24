@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://do5h7sc38bq7y"]
 
 [ext_resource type="Script" uid="uid://ch4rqgynctv5b" path="res://Scripts/dungeon_transition.gd" id="1_e3fjr"]
+[ext_resource type="FontFile" uid="uid://cfjol6bmpubiq" path="res://Assets/Kenney Pixel.ttf" id="2_vcv6n"]
 
 [node name="DungeonTransition" type="CanvasLayer" unique_id=2040904564]
 script = ExtResource("1_e3fjr")
@@ -25,13 +26,15 @@ alignment = 1
 [node name="DungeonName" type="Label" parent="Background/CenterContainer/TitleContainer" unique_id=8340117]
 modulate = Color(0.26111263, 0.26111263, 0.2611126, 1)
 layout_mode = 2
-theme_override_font_sizes/font_size = 35
-text = "BOSQUE NUBLOSO"
+theme_override_fonts/font = ExtResource("2_vcv6n")
+theme_override_font_sizes/font_size = 50
+text = "MONTAÑA NUBOSA"
 horizontal_alignment = 1
 
 [node name="FloorName" type="Label" parent="Background/CenterContainer/TitleContainer" unique_id=193122643]
 modulate = Color(0.28301802, 0.28301802, 0.283018, 1)
 layout_mode = 2
-theme_override_font_sizes/font_size = 35
-text = "F1"
+theme_override_fonts/font = ExtResource("2_vcv6n")
+theme_override_font_sizes/font_size = 50
+text = "P1"
 horizontal_alignment = 1

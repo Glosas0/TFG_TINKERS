@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bfvggfhwm0ib8"]
+
+[ext_resource type="Script" uid="uid://dv1rktsea72cn" path="res://Scripts/UI/DialogueManager.gd" id="1_c5to3"]
+[ext_resource type="FontFile" uid="uid://kd40pb7rd4l3" path="res://Assets/Ninja Adventure - Asset Pack/Ui/Font/NormalFont.ttf" id="2_0ti74"]
+[ext_resource type="Texture2D" uid="uid://luvfs2ejlsw4" path="res://Assets/Ninja Adventure - Asset Pack/Ui/Dialog/DialogueBoxSimple.png" id="2_00y8w"]
+[ext_resource type="FontFile" uid="uid://cfjol6bmpubiq" path="res://Assets/Kenney Pixel.ttf" id="3_81owx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_00y8w"]
+texture = ExtResource("2_00y8w")
+
+[node name="DialoguerManager" type="CanvasLayer" unique_id=431343923]
+script = ExtResource("1_c5to3")
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=457380510]
+visible = false
+self_modulate = Color(0.2, 0.52156866, 1, 0.7254902)
+custom_minimum_size = Vector2(0, 48)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -182.0
+offset_right = 50.0
+offset_bottom = -85.99982
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.85, 0.85)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxTexture_00y8w")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox" unique_id=1235835438]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueBox/MarginContainer" unique_id=1954963510]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Portrait" type="TextureRect" parent="DialogueBox/MarginContainer/HBoxContainer" unique_id=942542951]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextContainer" type="VBoxContainer" parent="DialogueBox/MarginContainer/HBoxContainer" unique_id=22391473]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpeakerName" type="Label" parent="DialogueBox/MarginContainer/HBoxContainer/TextContainer" unique_id=6438745]
+modulate = Color(1, 1, 0.53333336, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ti74")
+theme_override_font_sizes/font_size = 15
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueBox/MarginContainer/HBoxContainer/TextContainer" unique_id=1430893182]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_81owx")
+theme_override_font_sizes/normal_font_size = 20
+fit_content = true
+scroll_following = true
+autowrap_mode = 2
+
+[node name="ContinueIndicator" type="Label" parent="DialogueBox/MarginContainer/HBoxContainer/TextContainer" unique_id=1142385532]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+text = "▼"

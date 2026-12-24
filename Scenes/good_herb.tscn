@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cmyo6pd1nf3s5"]
+
+[ext_resource type="Script" uid="uid://db2yve6rju7ig" path="res://Scripts/heart.gd" id="1_7fhlh"]
+[ext_resource type="Texture2D" uid="uid://tdr6jnpy4bfo" path="res://Assets/TINKERS_TILE_PALETA_POKEMON.png" id="2_7fhlh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fhlh"]
+size = Vector2(16, 14)
+
+[node name="GoodHerb" type="Area2D" unique_id=826490726]
+scale = Vector2(2, 2)
+script = ExtResource("1_7fhlh")
+herb_type = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=477054544 groups=["MinimapObject"]]
+texture = ExtResource("2_7fhlh")
+region_enabled = true
+region_rect = Rect2(112, 464, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=612690519]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_7fhlh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

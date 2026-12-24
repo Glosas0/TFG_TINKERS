@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://evj1hgnm3638"]
 
 [ext_resource type="Script" uid="uid://bu7ta5vai4vll" path="res://Scripts/coin.gd" id="1_pwt7s"]
-[ext_resource type="Texture2D" path="res://Assets/Ninja Adventure - Asset Pack/Items/Object/Dice 20.png" id="2_pwt7s"]
+[ext_resource type="Texture2D" uid="uid://di6al3phb5djx" path="res://Assets/Ninja Adventure - Asset Pack/Items/Object/Dice 20.png" id="2_pwt7s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg03"]
 size = Vector2(14, 14)

@@ -11,13 +11,15 @@ config_version=5
 [application]
 
 config/name="TINKERS"
-run/main_scene="uid://dauugyafer2fa"
+run/main_scene="uid://b0evnhwm45cne"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://x8yo4ayq580i"
 
 [autoload]
 
 Global="*uid://7vwqwgoamsju"
+SceneTransition="*uid://hruvkhsyvkay"
+DialogueManager="*uid://bfvggfhwm0ib8"
 
 [display]
 
@@ -177,4 +179,4 @@ interact={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0.25506335, 0.42366564, 0.29708079, 1)
+environment/defaults/default_clear_color=Color(0.6784314, 0.7647059, 0.3882353, 1)

@@ -4,8 +4,8 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	var tween = create_tween()
-	tween.tween_property(overlay, "modulate:a", 0.0, 2)
-
-	await tween.finished
+	# El blanco local ya no es necesario.
 	overlay.visible = false
+
+	# Retiramos el blanco global para revelar la mazmorra.
+	await SceneTransition.fade_from_white(0.8)

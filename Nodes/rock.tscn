@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://47t07bqhvv7t"]
 
 [ext_resource type="Script" uid="uid://bogqu2gkfc3p2" path="res://Scripts/rock.gd" id="1_x88bc"]
-[ext_resource type="Texture2D" path="res://Assets/Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetNature.png" id="2_x88bc"]
+[ext_resource type="Texture2D" uid="uid://tdr6jnpy4bfo" path="res://Assets/TINKERS_TILE_PALETA_POKEMON.png" id="2_x88bc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x88bc"]
-size = Vector2(16, 16)
+size = Vector2(12, 12)
 
 [node name="Rock" type="CharacterBody2D" unique_id=1758335591]
 scale = Vector2(3, 3)
@@ -13,8 +13,7 @@ script = ExtResource("1_x88bc")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1395123393]
 texture = ExtResource("2_x88bc")
 region_enabled = true
-region_rect = Rect2(96, 208, 16, 16)
+region_rect = Rect2(112, 496, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=116104575]
-visible = false
 shape = SubResource("RectangleShape2D_x88bc")

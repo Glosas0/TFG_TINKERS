@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bwqfqdcue86hh" path="res://Assets/Spritesheet.png" id="1_wrtmt"]
 [ext_resource type="PackedScene" uid="uid://dju1wkhpxunhb" path="res://Scenes/enemy.tscn" id="2_flcef"]
 [ext_resource type="PackedScene" uid="uid://evj1hgnm3638" path="res://Nodes/coin.tscn" id="3_tqq0j"]
-[ext_resource type="PackedScene" uid="uid://cday07pmki8f7" path="res://Scenes/heart.tscn" id="3_ulnet"]
+[ext_resource type="PackedScene" uid="uid://cday07pmki8f7" path="res://Scenes/simple_herb.tscn" id="3_ulnet"]
 [ext_resource type="PackedScene" uid="uid://k1kcn3qo2sea" path="res://Nodes/key.tscn" id="5_001f0"]
 [ext_resource type="PackedScene" uid="uid://cmgwej5mu8q5" path="res://Nodes/door.tscn" id="6_v28xy"]
 [ext_resource type="PackedScene" uid="uid://47t07bqhvv7t" path="res://Nodes/rock.tscn" id="7_v28xy"]
@@ -1101,51 +1101,51 @@ tile_set = SubResource("TileSet_1bco3")
 [node name="NorthWall" type="TileMapLayer" parent="." unique_id=1970464806 groups=["Wall"]]
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAEAAAAAAATAAAAAAAFAAAAAAATAAAAAAAGAAAAAAATAAAAAAA=")
+tile_map_data = PackedByteArray("AAAGAAAAAAATAAAAAAAFAAAAAAATAAAAAAAEAAAAAAATAAAAAAA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="NorthDoor" type="TileMapLayer" parent="." unique_id=441683430 groups=["Wall"]]
 visible = false
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAEAP//AAATAAIAAFAEAP7/AAATAAIAAFAEAP3/AAATAAIAAFAGAP//AAATAAAAAFAGAP7/AAATAAAAAFAGAP3/AAATAAAAAFAEAAAAAAAXAAYAAAAGAAAAAAAVAAYAAAA=")
+tile_map_data = PackedByteArray("AAAEAP7/AAATAAIAAFAEAP3/AAATAAIAAFAGAP3/AAATAAAAAFAGAP7/AAATAAAAAFAGAP//AAATAAAAAFAGAAAAAAAVAAYAAAAEAAAAAAAXAAYAAAAEAP//AAATAAIAAFA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="EastWall" type="TileMapLayer" parent="." unique_id=1254002149 groups=["Wall"]]
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAKAAQAAAAUAAEAAAAKAAUAAAAUAAEAAAAKAAYAAAAUAAEAAAA=")
+tile_map_data = PackedByteArray("AAAKAAYAAAAUAAEAAAAKAAUAAAAUAAEAAAAKAAQAAAAUAAEAAAA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="EastDoor" type="TileMapLayer" parent="." unique_id=1096511442 groups=["Wall"]]
 visible = false
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAALAAQAAAATAAAAAAAMAAQAAAATAAAAAAANAAQAAAATAAAAAAALAAYAAAATAAIAAAAMAAYAAAATAAIAAAANAAYAAAATAAIAAAAKAAQAAAAXAAYAAFAKAAYAAAAVAAYAAFA=")
+tile_map_data = PackedByteArray("AAALAAQAAAATAAAAAAAMAAQAAAATAAAAAAANAAQAAAATAAAAAAAKAAQAAAAXAAYAAFANAAYAAAATAAIAAAAKAAYAAAAVAAYAAFALAAYAAAATAAIAAAA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="SouthWall" type="TileMapLayer" parent="." unique_id=338815533 groups=["Wall"]]
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAEAAoAAAATAAIAAAAFAAoAAAATAAIAAAAGAAoAAAATAAIAAAA=")
+tile_map_data = PackedByteArray("AAAGAAoAAAATAAIAAAAFAAoAAAATAAIAAAAEAAoAAAATAAIAAAA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="SouthDoor" type="TileMapLayer" parent="." unique_id=1499213003 groups=["Wall"]]
 visible = false
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAEAAsAAAATAAIAAFAEAAwAAAATAAIAAFAEAA0AAAATAAIAAFAGAAsAAAATAAAAAFAGAAwAAAATAAAAAFAGAA0AAAATAAAAAFAGAAoAAAAXAAYAADAEAAoAAAAVAAYAADA=")
+tile_map_data = PackedByteArray("AAAGAAoAAAAXAAYAADAGAAsAAAATAAAAAFAGAA0AAAATAAAAAFAGAAwAAAATAAAAAFAEAA0AAAATAAIAAFAEAAwAAAATAAIAAFAEAAsAAAATAAIAAFAEAAoAAAAVAAYAADA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="WestWall" type="TileMapLayer" parent="." unique_id=1263183624 groups=["Wall"]]
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAAAAYAAAASAAEAAAAAAAUAAAASAAEAAAAAAAQAAAASAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAQAAAASAAEAAAAAAAUAAAASAAEAAAAAAAYAAAASAAEAAAA=")
 tile_set = SubResource("TileSet_1bco3")
 
 [node name="WestDoor" type="TileMapLayer" parent="." unique_id=1891342819 groups=["Wall"]]
 visible = false
 modulate = Color(0.11764706, 0.28627452, 0.14509805, 1)
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAAAAYAAAAXAAYAAGAAAAQAAAAVAAYAAGD//wQAAAATAAIAADD+/wQAAAATAAIAADD9/wQAAAATAAIAADD//wYAAAATAAAAADD+/wYAAAATAAAAADD9/wYAAAATAAAAADA=")
+tile_map_data = PackedByteArray("AAD9/wYAAAATAAAAADD+/wYAAAATAAAAADD//wYAAAATAAAAADAAAAYAAAAXAAYAAGD//wQAAAATAAIAADAAAAQAAAAVAAYAAGD+/wQAAAATAAIAADD9/wQAAAATAAIAADA=")
 tile_set = SubResource("TileSet_1bco3")

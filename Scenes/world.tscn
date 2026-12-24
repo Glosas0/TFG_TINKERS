@@ -12,7 +12,13 @@
 [ext_resource type="Script" uid="uid://qw4tplk75n1h" path="res://Scripts/minimap_draw.gd" id="6_minimap"]
 [ext_resource type="Texture2D" uid="uid://d28blf0l3kxvn" path="res://Assets/TINKERS_TILESET_MILA1.png" id="7_7yui6"]
 [ext_resource type="Script" uid="uid://ch1o48n4y7o44" path="res://Scripts/dungeon_grid.gd" id="8_k7acu"]
+[ext_resource type="Script" uid="uid://67odg28chfxo" path="res://Scripts/health_meter.gd" id="12_t2t4p"]
+[ext_resource type="Texture2D" uid="uid://d2rc3dhkhonun" path="res://Assets/cinta_inicio.png" id="13_0pcbe"]
 [ext_resource type="Script" uid="uid://esnxscfr5nn7" path="res://Scripts/dungeon_reveal.gd" id="13_c5t2i"]
+[ext_resource type="Texture2D" uid="uid://dymulmni2nbcr" path="res://Assets/cinta_final.png" id="14_axeuq"]
+[ext_resource type="Texture2D" uid="uid://y45r4qcdmcjj" path="res://Assets/barra_de_vida.png" id="15_1cojt"]
+[ext_resource type="Texture2D" uid="uid://cb5hwip6luwp4" path="res://Assets/cabezal.png" id="16_yq1aw"]
+[ext_resource type="FontFile" uid="uid://cfjol6bmpubiq" path="res://Assets/Kenney Pixel.ttf" id="17_pyn1s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fj7yv"]
 texture = ExtResource("1_go701")
@@ -1934,6 +1940,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no8kt"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8901961, 0.70980394, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="World" type="Node2D" unique_id=259529420]
 metadata/_edit_horizontal_guides_ = [-32.0, 48.0, 96.0]
 metadata/_edit_vertical_guides_ = [48.0, 96.0, 144.0, 192.0]
@@ -1998,6 +2016,7 @@ script = ExtResource("4_fo5ed")
 script = ExtResource("5_fo5ed")
 
 [node name="HealthBar" type="Panel" parent="UI" unique_id=406062350]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -2047,6 +2066,7 @@ region_enabled = true
 region_rect = Rect2(679, 169, 51, 17)
 
 [node name="StatBar" type="Panel" parent="UI" unique_id=348551303]
+visible = false
 custom_minimum_size = Vector2(150, 48)
 offset_left = 17.0
 offset_top = 313.0
@@ -2085,10 +2105,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -540.0
-offset_top = -533.0
-offset_right = -40.0
-offset_bottom = -33.0
+offset_left = -780.0
+offset_top = -435.0
+offset_right = -280.0
+offset_bottom = 65.0
 grow_horizontal = 0
 grow_vertical = 0
 
@@ -2119,6 +2139,119 @@ offset_right = -907.0
 offset_bottom = -71.0
 grow_horizontal = 2
 text = "LEVEL 1"
+
+[node name="UI2" type="CanvasLayer" parent="." unique_id=224044058]
+
+[node name="HUDBottom" type="ColorRect" parent="UI2" unique_id=1671283502]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="HealthMeter" type="Control" parent="UI2" unique_id=623904829]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -33.0
+offset_right = 423.0
+offset_bottom = -1.0
+grow_vertical = 0
+offset_transform_enabled = true
+script = ExtResource("12_t2t4p")
+
+[node name="TapeStart" type="TextureRect" parent="UI2/HealthMeter" unique_id=1961541289]
+layout_mode = 0
+offset_left = 32.0
+offset_top = -1.0
+offset_right = 72.0
+offset_bottom = 36.0
+texture = ExtResource("13_0pcbe")
+expand_mode = 1
+
+[node name="TapeEnd" type="TextureRect" parent="UI2/HealthMeter" unique_id=1096015500]
+layout_mode = 0
+offset_left = 72.0
+offset_top = -1.0
+offset_right = 112.0
+offset_bottom = 36.0
+texture = ExtResource("14_axeuq")
+expand_mode = 1
+
+[node name="HealthProgress" type="TextureProgressBar" parent="UI2/HealthMeter" unique_id=1027604466]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 7.0
+offset_right = 80.0
+offset_bottom = 23.0
+scale = Vector2(1.425, 1.41)
+value = 100.0
+texture_progress = ExtResource("15_1cojt")
+
+[node name="Casing" type="TextureRect" parent="UI2/HealthMeter" unique_id=1998873322]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 1.0
+offset_right = 40.0
+offset_bottom = 34.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+texture = ExtResource("16_yq1aw")
+expand_mode = 1
+
+[node name="HealthLabel" type="Label" parent="UI2/HealthMeter/Casing" unique_id=2131985016]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 1.0
+offset_right = 27.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1.2367743, 0, 0.60171807, 1)
+theme_override_fonts/font = ExtResource("17_pyn1s")
+theme_override_font_sizes/font_size = 14
+text = "16"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelPanel" type="Panel" parent="UI2" unique_id=1037014348]
+offset_left = 122.0
+offset_top = 401.0
+offset_right = 172.0
+offset_bottom = 431.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_no8kt")
+
+[node name="LevelLabel" type="Label" parent="UI2/LevelPanel" unique_id=780812087]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 36.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("17_pyn1s")
+text = "NIV. 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MaxHealthPanel" type="Panel" parent="UI2" unique_id=2049913468]
+offset_left = 176.0
+offset_top = 401.0
+offset_right = 246.0
+offset_bottom = 431.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_no8kt")
+
+[node name="MaxHealthLabel" type="Label" parent="UI2/MaxHealthPanel" unique_id=825999]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 49.0
+offset_bottom = 21.0
+theme_override_fonts/font = ExtResource("17_pyn1s")
+text = "PS 16/16"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DungeonGrid" type="Node2D" parent="." unique_id=1180322340]
 script = ExtResource("8_k7acu")

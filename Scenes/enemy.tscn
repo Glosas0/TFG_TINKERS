@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dju1wkhpxunhb"]
 
 [ext_resource type="Script" uid="uid://dngq5c1cd7fcs" path="res://Scripts/enemy.gd" id="1_1f0kj"]
-[ext_resource type="Texture2D" path="res://Assets/Ninja Adventure - Asset Pack/Actor/Monster/SpiderRed/SpriteSheet.png" id="2_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://vjq6bhcrrvj4" path="res://Assets/Ninja Adventure - Asset Pack/Actor/Monster/SpiderRed/SpriteSheet.png" id="2_1f0kj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg03"]
 size = Vector2(15.999999, 16)
